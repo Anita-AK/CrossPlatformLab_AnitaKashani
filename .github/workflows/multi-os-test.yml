@@ -1,0 +1,45 @@
+name: Multi-OS Testing - Anita
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Ubuntu testing message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS information
+        run: uname -a
+
+      - name: Creating test file
+        run: echo "Ubuntu test by Anita Kashani" > test-ubuntu.txt
+
+      - name: Display file contents
+        run: cat test-ubuntu.txt
+
+      - name: Print message for completion
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Print testing message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS information
+        run: systeminfo
+
+      - name: Creating test file
+        run: echo "Windows test by Anita Kashani" > test-windows.txt
+
+      - name: Display fint contents
+        run: type test-windows.txt
+
+      - name: Print message for completion
+        run: echo "Windows tests completed"
